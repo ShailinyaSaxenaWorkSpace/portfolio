@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Menu, X, FileText } from 'lucide-react';
 
-export default function Navbar({ onNavigateHome, currentRoute }) {
+export default function Navbar({ onNavigateHome, onNavigateGlobalTrade, currentRoute }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -15,6 +15,13 @@ export default function Navbar({ onNavigateHome, currentRoute }) {
 
   const handleLinkClick = (href) => {
     setMobileMenuOpen(false);
+    if (href === '/global-trade-sourcing') {
+      if (onNavigateGlobalTrade) {
+        onNavigateGlobalTrade();
+      }
+      return;
+    }
+
     if (currentRoute !== '/') {
       onNavigateHome();
       setTimeout(() => {
@@ -35,11 +42,11 @@ export default function Navbar({ onNavigateHome, currentRoute }) {
 
   const navLinks = [
     { name: 'Solutions', href: '#solutions' },
-    { name: 'Featured Products', href: '#products' },
-    { name: 'Delivery Model', href: '#delivery-model' },
+    { name: 'Trade & Sourcing', href: '/global-trade-sourcing' },
+    { name: 'Products', href: '#products' },
+    { name: 'Delivery', href: '#delivery-model' },
     { name: 'Industries', href: '#industries' },
     { name: 'Portfolio', href: '#work' },
-    { name: 'Why Neudact', href: '#why-neudact' },
     { name: 'About', href: '#about' },
     { name: 'Contact', href: '#contact' }
   ];
@@ -52,8 +59,8 @@ export default function Navbar({ onNavigateHome, currentRoute }) {
           : 'bg-[#FBF9F5] border-b border-transparent py-3 sm:py-4'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-4">
           
           {/* Identity with Official Logo */}
           <a
@@ -62,7 +69,7 @@ export default function Navbar({ onNavigateHome, currentRoute }) {
               e.preventDefault();
               onNavigateHome();
             }}
-            className="flex items-center gap-3 group text-[#191C21] cursor-pointer text-left"
+            className="flex items-center gap-3 group text-[#191C21] cursor-pointer text-left shrink-0"
             aria-label="Neudact Engineers - Home"
           >
             <img
@@ -72,13 +79,13 @@ export default function Navbar({ onNavigateHome, currentRoute }) {
               width="180"
               height="40"
             />
-            <span className="hidden lg:inline-block font-mono text-[11px] text-[#7A8190] tracking-wide border-l border-[#DDD7CC] pl-3 py-1">
+            <span className="hidden lg:inline-block whitespace-nowrap font-mono text-[11px] text-[#7A8190] tracking-wide border-l border-[#DDD7CC] pl-3 py-1">
               Where Intelligence Meets Execution
             </span>
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden xl:flex items-center gap-5">
+          <nav className="hidden xl:flex items-center gap-4 2xl:gap-5">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -87,7 +94,9 @@ export default function Navbar({ onNavigateHome, currentRoute }) {
                   e.preventDefault();
                   handleLinkClick(link.href);
                 }}
-                className="text-xs font-medium tracking-wide text-[#575D6A] hover:text-[#191C21] transition-colors cursor-pointer"
+                className={`text-xs font-medium tracking-wide whitespace-nowrap transition-colors cursor-pointer ${
+                  currentRoute === link.href ? 'text-[#B84C2A] font-semibold' : 'text-[#575D6A] hover:text-[#191C21]'
+                }`}
               >
                 {link.name}
               </a>
@@ -95,15 +104,15 @@ export default function Navbar({ onNavigateHome, currentRoute }) {
           </nav>
 
           {/* Right Action: Brochure & Discuss Project */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
             <a
               href="/Neudact_Engineers_Capabilities_Brochure.pdf"
               download="Neudact_Engineers_Capabilities_Brochure.pdf"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono text-[#575D6A] hover:text-[#191C21] hover:bg-[#F2ECE3] border border-[#DDD7CC] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono text-[#575D6A] hover:text-[#191C21] hover:bg-[#F2ECE3] border border-[#DDD7CC] transition-colors whitespace-nowrap"
               title="Download Corporate Brochure (PDF)"
             >
               <FileText className="w-3.5 h-3.5 text-[#B84C2A]" />
-              <span>Corporate Brochure (PDF)</span>
+              <span>Capabilities PDF</span>
             </a>
 
             <a
@@ -112,7 +121,7 @@ export default function Navbar({ onNavigateHome, currentRoute }) {
                 e.preventDefault();
                 handleLinkClick('#contact');
               }}
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded text-xs font-medium text-white bg-[#191C21] hover:bg-[#2E333D] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded text-xs font-medium text-white bg-[#191C21] hover:bg-[#2E333D] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Discuss Project</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#B84C2A]" />

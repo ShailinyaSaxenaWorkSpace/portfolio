@@ -24,6 +24,62 @@ export default function ServiceDetailTemplate({ service, onSelectService, onNavi
     if (canonical && service?.path) {
       canonical.setAttribute('href', `${SITE_CONFIG.url}${service.path}`);
     }
+
+    if (service && document.head) {
+      let scriptEl = document.getElementById('dynamic-page-jsonld');
+      if (!scriptEl) {
+        scriptEl = document.createElement('script');
+        scriptEl.id = 'dynamic-page-jsonld';
+        scriptEl.type = 'application/ld+json';
+        document.head.appendChild(scriptEl);
+      }
+      const schemas = [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": service.h1,
+          "description": service.metaDescription,
+          "provider": {
+            "@type": "Organization",
+            "name": SITE_CONFIG.name,
+            "url": `${SITE_CONFIG.url}/`,
+            "logo": SITE_CONFIG.logo,
+            "telephone": SITE_CONFIG.phone,
+            "email": SITE_CONFIG.email,
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": SITE_CONFIG.address.addressLocality,
+              "addressRegion": SITE_CONFIG.address.addressRegion,
+              "addressCountry": "IN"
+            }
+          },
+          "areaServed": { "@type": "Country", "name": "India" },
+          "serviceType": service.category,
+          "url": `${SITE_CONFIG.url}${service.path}`
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_CONFIG.url}/` },
+            { "@type": "ListItem", "position": 2, "name": "Services", "item": `${SITE_CONFIG.url}/#solutions` },
+            { "@type": "ListItem", "position": 3, "name": service.h1, "item": `${SITE_CONFIG.url}${service.path}` }
+          ]
+        }
+      ];
+      if (service.faqs && service.faqs.length > 0) {
+        schemas.push({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": service.faqs.map(faq => ({
+            "@type": "Question",
+            "name": faq.q,
+            "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+          }))
+        });
+      }
+      scriptEl.textContent = JSON.stringify(schemas);
+    }
   }, [service]);
 
   if (!service) {
@@ -54,81 +110,8 @@ export default function ServiceDetailTemplate({ service, onSelectService, onNavi
     }, 150);
   };
 
-  // Structured Data for Service & Breadcrumbs
-  const schemaService = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": service.h1,
-    "description": service.metaDescription,
-    "provider": {
-      "@type": "Organization",
-      "name": SITE_CONFIG.name,
-      "url": `${SITE_CONFIG.url}/`,
-      "logo": SITE_CONFIG.logo,
-      "telephone": SITE_CONFIG.phone,
-      "email": SITE_CONFIG.email,
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": SITE_CONFIG.address.addressLocality,
-        "addressRegion": SITE_CONFIG.address.addressRegion,
-        "addressCountry": "IN"
-      }
-    },
-    "areaServed": {
-      "@type": "Country",
-      "name": "India"
-    },
-    "serviceType": service.category,
-    "url": `${SITE_CONFIG.url}${service.path}`
-  };
-
-  const schemaBreadcrumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${SITE_CONFIG.url}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Services",
-        "item": `${SITE_CONFIG.url}/#solutions`
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": service.h1,
-        "item": `${SITE_CONFIG.url}${service.path}`
-      }
-    ]
-  };
-
-  const schemaFaq = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": service.faqs?.map(faq => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.a
-      }
-    })) || []
-  };
-
   return (
     <article className="pt-24 pb-20 sm:pt-32 sm:pb-28 bg-[#FBF9F5] text-[#191C21] font-sans">
-      {/* Inject Specific Structured Data for this Service */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaService) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaBreadcrumbs) }} />
-      {service.faqs && service.faqs.length > 0 && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }} />
-      )}
-
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Navigation Breadcrumb Bar */}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, FileText, MapPin, Clock, ShieldCheck, Cpu, Sun, Network, Radio } from 'lucide-react';
+import { ArrowRight, FileText, MapPin, Clock, ShieldCheck, Cpu, Sun, Network, Radio, Globe } from 'lucide-react';
 
-export default function Hero({ onSelectService }) {
+export default function Hero({ onSelectService, onNavigateGlobalTrade }) {
   const [istTime, setIstTime] = useState('');
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const cardRef = useRef(null);
@@ -99,7 +99,7 @@ export default function Hero({ onSelectService }) {
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#F2ECE3] border border-[#DDD7CC] text-[11px] font-mono font-medium text-[#B84C2A]">
                 <Cpu className="w-3.5 h-3.5" />
-                <span>TECHNOLOGY · ENGINEERING · INFRASTRUCTURE</span>
+                <span>ENGINEERING · TECHNOLOGY · INFRASTRUCTURE · B2B TRADE</span>
               </div>
               
               <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-[#191C21] leading-[1.1]">
@@ -107,12 +107,12 @@ export default function Hero({ onSelectService }) {
               </h1>
 
               <p className="font-serif italic text-lg sm:text-xl text-[#3A404D]">
-                Build Better. Bid Smarter. Automate More.
+                Build Better. Bid Smarter. Source Globally. Automate More.
               </p>
             </div>
 
             <p className="text-base sm:text-lg text-[#525966] leading-relaxed max-w-2xl font-sans">
-              An engineering and technology solutions partner providing direct digital services, project coordination, product sourcing, and specialist partner-delivered solutions for businesses, infrastructure companies, EPC contractors, and government-facing organizations.
+              An engineering, technology, and B2B sourcing partner providing direct digital services, tender coordination, global bulk procurement, and specialist partner-delivered solutions for businesses, infrastructure companies, EPC contractors, and importers/exporters.
             </p>
 
             {/* Action CTAs */}
@@ -230,6 +230,19 @@ export default function Hero({ onSelectService }) {
                     <p className="text-[11px] text-[#6A7180] mt-0.5">VMS, fiber infrastructure &amp; commercial drone sourcing.</p>
                   </div>
                 </div>
+
+                <div className="p-3 rounded bg-[#FBF9F5] border border-[#EAE4D9] flex items-start gap-3 hover:border-[#B84C2A] transition-colors">
+                  <div className="p-1.5 rounded bg-white border border-[#DDD7CC] text-[#B84C2A]">
+                    <Globe className="w-4 h-4" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-[#191C21]">Global B2B Trade &amp; Sourcing</span>
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded badge-sourced font-medium">B2B Sourcing</span>
+                    </div>
+                    <p className="text-[11px] text-[#6A7180] mt-0.5">HS-code discovery, bulk RFQs &amp; vetted suppliers.</p>
+                  </div>
+                </div>
               </div>
 
               {/* Bottom Card Summary */}
@@ -246,7 +259,7 @@ export default function Hero({ onSelectService }) {
         <div className="mt-14 pt-10 border-t border-[#EAE4D9]">
           <div className="flex items-center justify-between pb-4 mb-6">
             <span className="font-mono text-xs font-bold text-[#191C21] uppercase tracking-wider">
-              Four Core Solution Groups
+              Core Solution Groups
             </span>
             <span className="font-mono text-[11px] text-[#7A8190]">
               Click to jump to specifications
@@ -328,6 +341,35 @@ export default function Hero({ onSelectService }) {
             </div>
 
           </div>
+
+          {/* Division 5 Full-Width Bar: Global B2B Trade & Sourcing */}
+          <a
+            href="/global-trade-sourcing"
+            onClick={(e) => {
+              if (onNavigateGlobalTrade) {
+                e.preventDefault();
+                onNavigateGlobalTrade();
+              }
+            }}
+            className="mt-4 sm:mt-6 p-5 bg-white border border-[#E0D8CB] rounded hover:border-[#191C21] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 group depth-card"
+          >
+            <div className="space-y-1.5 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-mono text-xs font-bold text-[#B84C2A]">05 / GLOBAL B2B TRADE &amp; SOURCING</span>
+                <span className="inline-block text-[10px] font-mono px-1.5 py-0.5 rounded badge-sourced font-medium">Sourced &amp; Platform</span>
+              </div>
+              <p className="font-serif text-base font-medium text-[#191C21] group-hover:text-[#B84C2A] transition-colors">
+                Connecting Global Buyers with Trusted Suppliers across Industrial, Solar, Steel &amp; Agri Markets
+              </p>
+              <p className="text-xs text-[#6A7180] leading-relaxed">
+                Structured bulk RFQs, HS-code product discovery, supplier vetting, Incoterms (EXW/FOB/CIF/DDP), and export compliance coordination.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#191C21] group-hover:text-[#B84C2A] shrink-0">
+              <span>View Global Trade Platform</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </span>
+          </a>
         </div>
 
       </div>

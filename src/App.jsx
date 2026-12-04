@@ -12,6 +12,7 @@ import CapabilitiesMatrix from './components/CapabilitiesMatrix';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import ServiceDetailTemplate from './components/ServiceDetailTemplate';
+import GlobalTradeSourcingPage from './components/GlobalTradeSourcingPage';
 import { SERVICE_PAGES } from './data/servicePagesData';
 
 export default function App() {
@@ -35,7 +36,7 @@ export default function App() {
     window.history.pushState({}, '', '/');
     setCurrentPath('/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = 'Neudact Engineers — Technology, Engineering & Infrastructure Solutions';
+    document.title = 'Neudact Engineers | Engineering & Technology Solutions';
   };
 
   const navigateToService = (slug) => {
@@ -44,21 +45,40 @@ export default function App() {
     setCurrentPath(targetPath);
   };
 
-  // Determine if viewing a specific service page
+  const navigateToGlobalTrade = () => {
+    const targetPath = '/global-trade-sourcing';
+    window.history.pushState({}, '', targetPath);
+    setCurrentPath(targetPath);
+  };
+
+  // Determine active route view
+  const normalizedPath = currentPath.replace(/\/+$/, '') || '/';
+  const isGlobalTradePage = normalizedPath === '/global-trade-sourcing';
+
   let activeServiceData = null;
-  if (currentPath.startsWith('/services/')) {
-    const slug = currentPath.replace('/services/', '').replace(/\/$/, '');
+  if (normalizedPath.startsWith('/services/')) {
+    const slug = normalizedPath.replace('/services/', '');
     activeServiceData = SERVICE_PAGES[slug] || null;
   }
 
   return (
     <div className="min-h-screen bg-[#FBF9F5] text-[#191C21] flex flex-col font-sans selection:bg-[#B84C2A] selection:text-white">
       {/* Sticky Header Navigation with router support */}
-      <Navbar onNavigateHome={navigateToHome} currentRoute={currentPath} />
+      <Navbar
+        onNavigateHome={navigateToHome}
+        onNavigateGlobalTrade={navigateToGlobalTrade}
+        currentRoute={normalizedPath}
+      />
 
       {/* Main Content Area */}
       <main className="flex-1">
-        {activeServiceData ? (
+        {isGlobalTradePage ? (
+          /* Dedicated Global B2B Trade & Sourcing Page */
+          <GlobalTradeSourcingPage
+            onSelectService={handleSelectService}
+            onNavigateHome={navigateToHome}
+          />
+        ) : activeServiceData ? (
           /* Dedicated Service Page View */
           <ServiceDetailTemplate
             service={activeServiceData}
@@ -70,15 +90,19 @@ export default function App() {
           /* Primary Homepage View */
           <>
             {/* Hero Section with 3D Depth Card & Immediate CTAs */}
-            <Hero onSelectService={handleSelectService} />
+            <Hero
+              onSelectService={handleSelectService}
+              onNavigateGlobalTrade={navigateToGlobalTrade}
+            />
 
             {/* About Neudact Engineers */}
             <AboutSection />
 
-            {/* 4 Core Solution Domains (with direct links to dedicated pages) */}
-            <CoreSolutions 
-              onSelectService={handleSelectService} 
+            {/* Core Solution Domains (with direct links to dedicated pages) */}
+            <CoreSolutions
+              onSelectService={handleSelectService}
               onNavigateService={navigateToService}
+              onNavigateGlobalTrade={navigateToGlobalTrade}
             />
 
             {/* Featured Products: IREPS Tender Harvester & NAYAN Vision Suite */}
@@ -106,7 +130,11 @@ export default function App() {
       </main>
 
       {/* Footer with Service Directory and Deep Links */}
-      <Footer onNavigateHome={navigateToHome} onNavigateService={navigateToService} />
+      <Footer
+        onNavigateHome={navigateToHome}
+        onNavigateService={navigateToService}
+        onNavigateGlobalTrade={navigateToGlobalTrade}
+      />
     </div>
   );
 }

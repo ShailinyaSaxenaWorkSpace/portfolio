@@ -4,6 +4,8 @@ import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
 
 const SERVICE_OPTIONS = [
   'Tender Management & Procurement Support',
+  'Global B2B Trade & Sourcing (Buyer Inquiry)',
+  'Global B2B Trade & Sourcing (Supplier Onboarding)',
   'Solar & Renewable Energy Solutions',
   'Security, CCTV & VMS',
   'Networking & Telecom Infrastructure',

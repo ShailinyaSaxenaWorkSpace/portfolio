@@ -2,7 +2,7 @@
   "version": 2,
   "rewrites": [
     {
-      "source": "/((?!services/|assets/|neudact-logo|favicon|robots|sitemap|google|BingSiteAuth).*)",
+      "source": "/((?!services/|global-trade-sourcing|assets/|neudact-logo|favicon|robots|sitemap|google|BingSiteAuth).*)",
       "destination": "/index.html"
     }
   ],

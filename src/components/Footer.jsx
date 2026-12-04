@@ -1,26 +1,77 @@
 import React from 'react';
 import { ArrowUp, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
-import { SERVICE_PAGES } from '../data/servicePagesData';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Footer({ onNavigateService }) {
+const SERVICE_DIRECTORY_GROUPS = [
+  {
+    title: 'Procurement & Tendering',
+    links: [
+      { label: 'Tender Management & Public Procurement', slug: 'tender-management-india', path: '/services/tender-management-india' },
+      { label: 'Railway Tendering & IREPS Support', slug: 'railway-tender-ireps-support', path: '/services/railway-tender-ireps-support' }
+    ]
+  },
+  {
+    title: 'Software & Automation',
+    links: [
+      { label: 'Custom Software & Business Applications', slug: 'custom-software-development', path: '/services/custom-software-development' },
+      { label: 'AI & Business Process Automation', slug: 'business-process-automation-ai', path: '/services/business-process-automation-ai' }
+    ]
+  },
+  {
+    title: 'Global Trade',
+    links: [
+      { label: 'Global B2B Trade & Sourcing', isGlobalTrade: true, path: '/global-trade-sourcing' }
+    ]
+  },
+  {
+    title: 'Engineering & Infrastructure',
+    links: [
+      { label: 'Solar Engineering & Equipment Sourcing', slug: 'solar-plant-sld-design-sourcing', path: '/services/solar-plant-sld-design-sourcing' },
+      { label: 'Telecom & Enterprise Networking', slug: 'telecom-networking-solutions', path: '/services/telecom-networking-solutions' },
+      { label: 'CCTV & Video Surveillance Systems', slug: 'cctv-vms-surveillance-solutions', path: '/services/cctv-vms-surveillance-solutions' },
+      { label: 'Drone & UAV Solutions', slug: 'drone-uav-solutions', path: '/services/drone-uav-solutions' },
+      { label: 'Engineering & Infrastructure Solutions', slug: 'engineering-infrastructure-solutions', path: '/services/engineering-infrastructure-solutions' }
+    ]
+  }
+];
+
+export default function Footer({ onNavigateService, onNavigateGlobalTrade }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const serviceKeys = Object.keys(SERVICE_PAGES);
+  const renderLink = (item) => (
+    <li key={item.path}>
+      <a
+        href={item.path}
+        onClick={(e) => {
+          e.preventDefault();
+          if (item.isGlobalTrade) {
+            if (onNavigateGlobalTrade) onNavigateGlobalTrade();
+          } else if (onNavigateService) {
+            onNavigateService(item.slug);
+          }
+        }}
+        className={`text-left hover:text-[#191C21] hover:underline cursor-pointer transition-colors block ${
+          item.isGlobalTrade ? 'font-semibold text-[#B84C2A]' : ''
+        }`}
+      >
+        {item.label}
+      </a>
+    </li>
+  );
 
   return (
     <footer className="py-14 sm:py-16 bg-[#F4EFEA] border-t border-[#E6E0D5] text-[#5A606E] text-xs">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Row */}
-        <div className="grid sm:grid-cols-12 gap-8 pb-10 border-b border-[#DFD7CB]">
+        <div className="grid lg:grid-cols-12 gap-8 pb-10 border-b border-[#DFD7CB]">
           
           {/* Identity & Company Summary */}
-          <div className="sm:col-span-4 space-y-3">
+          <div className="lg:col-span-3 space-y-3">
             <img
               src="/neudact-logo.png"
               alt="Neudact Engineers Logo"
@@ -32,41 +83,45 @@ export default function Footer({ onNavigateService }) {
               Where Intelligence Meets Execution.
             </p>
             <p className="text-xs text-[#525966] max-w-sm leading-relaxed">
-              Delivering precision engineering schematics, turnkey public procurement support, custom software architecture, and industrial technology sourcing across India with complete delivery transparency.
+              Delivering precision engineering schematics, turnkey public procurement support, custom software architecture, and global B2B sourcing with complete delivery transparency.
             </p>
             <p className="font-mono text-[11px] text-[#7A8190] pt-1">
               Gurugram, Haryana, India (IST / UTC+5:30)
             </p>
           </div>
 
-          {/* Dedicated Service Pages Directory for Search & AI Indexing */}
-          <div className="sm:col-span-5 space-y-2 font-mono text-[11px]">
+          {/* Categorized Service Directory: Explore Our Services */}
+          <div className="lg:col-span-6 space-y-4 font-mono text-[11px]">
             <span className="text-[#191C21] font-semibold block uppercase tracking-wider">
-              Service Directory &amp; Specifications
+              Explore Our Services
             </span>
-            <ul className="grid grid-cols-1 gap-1 text-[#5A606E]">
-              {serviceKeys.map((key) => {
-                const s = SERVICE_PAGES[key];
-                return (
-                  <li key={key}>
-                    <a
-                      href={s.path}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        if (onNavigateService) onNavigateService(key);
-                      }}
-                      className="text-left hover:text-[#191C21] hover:underline cursor-pointer transition-colors truncate max-w-xs block"
-                    >
-                      {s.h1}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                {SERVICE_DIRECTORY_GROUPS.slice(0, 3).map((group) => (
+                  <div key={group.title} className="space-y-1.5">
+                    <span className="text-[#191C21] font-semibold block text-[11px]">
+                      {group.title}
+                    </span>
+                    <ul className="space-y-1 text-[#5A606E]">
+                      {group.links.map(renderLink)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="text-[#191C21] font-semibold block text-[11px]">
+                  {SERVICE_DIRECTORY_GROUPS[3].title}
+                </span>
+                <ul className="space-y-1 text-[#5A606E]">
+                  {SERVICE_DIRECTORY_GROUPS[3].links.map(renderLink)}
+                </ul>
+              </div>
+            </div>
           </div>
 
           {/* Quick Direct Contacts & Profiles */}
-          <div className="sm:col-span-3 space-y-2 font-mono text-[11px]">
+          <div className="lg:col-span-3 space-y-2 font-mono text-[11px]">
             <span className="text-[#191C21] font-semibold block uppercase tracking-wider">
               Direct &amp; Verification
             </span>
@@ -136,11 +191,11 @@ export default function Footer({ onNavigateService }) {
         {/* Bottom Legal, Slogan & Scroll-to-Top */}
         <div className="pt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-[#7A8190]">
           <div>
-            &copy; {CURRENT_YEAR} Neudact Engineers. Operational Base: Gurugram, Haryana, India. All rights reserved.
+            &copy; {CURRENT_YEAR} Neudact Engineers | Where Intelligence Meets Execution. All rights reserved.
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="hidden md:inline-block">Disciplined Engineering &amp; Procurement Execution</span>
+            <span className="hidden md:inline-block">Gurugram, Haryana, India</span>
             <button
               onClick={scrollToTop}
               className="inline-flex items-center gap-1 text-[#191C21] hover:text-[#B84C2A] transition-colors cursor-pointer"

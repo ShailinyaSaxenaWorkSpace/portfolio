@@ -23,7 +23,7 @@ export default function AboutSection() {
             Operating from Gurugram, Neudact Engineers bridges high-level technical architecture with ground-level contract execution. We empower Indian enterprises, civil infrastructure contractors, and technology teams to meet strict engineering standards and procurement deadlines without administrative drag.
           </p>
           <p className="text-sm sm:text-base text-[#525966]">
-            Whether you need end-to-end tender compliance support, high-performance web platforms, solar plant schematics coordinated through certified engineering partners, or specialized industrial CCTV and drone sourcing, we provide disciplined analysis, transparent delivery models, and dependable execution.
+            Whether you need end-to-end tender compliance support, high-performance web platforms, solar plant schematics coordinated through certified engineering partners, or verified domestic and cross-border B2B sourcing, we provide disciplined analysis, transparent delivery models, and dependable execution.
           </p>
         </div>
 

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { 
   ArrowRight, CheckCircle2, ShieldAlert, Cpu, Sun, Radio, 
-  Network, Layers, FileText 
+  Network, Layers, FileText, Globe 
 } from 'lucide-react';
 
-export default function CoreSolutions({ onSelectService, onNavigateService }) {
+export default function CoreSolutions({ onSelectService, onNavigateService, onNavigateGlobalTrade }) {
   const [activeTab, setActiveTab] = useState('all');
 
   const handleDiscuss = (serviceName) => {
@@ -23,12 +23,25 @@ export default function CoreSolutions({ onSelectService, onNavigateService }) {
     }
   };
 
+  const handleViewGlobalTrade = (hash) => {
+    if (onNavigateGlobalTrade) {
+      onNavigateGlobalTrade();
+      if (hash) {
+        setTimeout(() => {
+          const el = document.getElementById(hash);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 150);
+      }
+    }
+  };
+
   const categories = [
     { id: 'all', label: 'All Solutions' },
     { id: 'digital', label: '1. Technology & Digital' },
     { id: 'tender', label: '2. Tender & Procurement' },
     { id: 'energy', label: '3. Solar, Renewable & Telecom' },
     { id: 'security', label: '4. Security, Drones & Defence' },
+    { id: 'trade', label: '5. Global Trade & Sourcing' },
   ];
 
   return (
@@ -722,6 +735,170 @@ export default function CoreSolutions({ onSelectService, onNavigateService }) {
                       className="text-xs font-mono font-medium text-[#191C21] hover:text-[#A34E1A] inline-flex items-center gap-1 group cursor-pointer"
                     >
                       <span>Coordinate Project</span>
+                      <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          )}
+
+          {/* GROUP 5: GLOBAL B2B TRADE & SOURCING */}
+          {(activeTab === 'all' || activeTab === 'trade') && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E0D8CB]">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-1.5 rounded bg-white border border-[#DDD7CC] text-[#B84C2A]">
+                    <Globe className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#191C21]">
+                      Global B2B Trade &amp; Sourcing
+                    </h3>
+                    <span className="font-mono text-xs text-[#7A8190]">HS-code discovery, structured bulk RFQs, supplier vetting &amp; cross-border trade</span>
+                  </div>
+                </div>
+                <span className="hidden sm:inline-block font-mono text-xs text-[#A34E1A] font-semibold bg-[#FAF2EC] px-2.5 py-1 rounded border border-[#EDD2BE]">
+                  Managed Sourcing &amp; Platform
+                </span>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                {/* Offering 5.1 */}
+                <div className="p-6 bg-white border border-[#E0D8CB] rounded-lg depth-card flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-mono font-bold text-[#B84C2A]">05.1 / B2B TRADE</span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded badge-sourced font-medium">Platform &amp; Sourcing</span>
+                    </div>
+                    <p className="font-serif text-lg font-medium text-[#191C21]">
+                      GLOBAL B2B TRADE &amp; SOURCING
+                    </p>
+                    <p className="text-xs text-[#6A7180] leading-relaxed">
+                      Connecting verified buyers with vetted suppliers through structured RFQs, HS-code-based product discovery and international procurement workflows.
+                    </p>
+                    <ul className="pt-2 space-y-1.5 text-xs text-[#525966]">
+                      <li className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1E6B37] shrink-0" />
+                        <span>HS-code product classification &amp; capacity mapping</span>
+                      </li>
+                      <li className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1E6B37] shrink-0" />
+                        <span>Bulk RFQs, multi-round negotiation &amp; Proforma (PI)</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-[#EFE9DF] flex items-center justify-between gap-2">
+                    <a
+                      href="/global-trade-sourcing"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleViewGlobalTrade();
+                      }}
+                      className="text-xs font-mono text-[#575D6A] hover:text-[#191C21] inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <FileText className="w-3 h-3 text-[#B84C2A]" />
+                      <span>Explore Trade &amp; Sourcing</span>
+                    </a>
+                    <button
+                      onClick={() => handleDiscuss('Global B2B Trade & Sourcing (Buyer Inquiry)')}
+                      className="text-xs font-mono font-medium text-[#191C21] hover:text-[#B84C2A] inline-flex items-center gap-1 group cursor-pointer"
+                    >
+                      <span>Submit RFQ</span>
+                      <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Offering 5.2 */}
+                <div className="p-6 bg-white border border-[#E0D8CB] rounded-lg depth-card flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-mono font-bold text-[#B84C2A]">05.2 / VERTICALS</span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded badge-sourced font-medium">Commodity Focus</span>
+                    </div>
+                    <p className="font-serif text-lg font-medium text-[#191C21]">
+                      Solar EPC, Structural Steel &amp; Agri Commodities
+                    </p>
+                    <p className="text-xs text-[#6A7180] leading-relaxed">
+                      Specification-driven sourcing across TOPCon/Mono-PERC PV systems (HS 854143), ASTM/IS structural steel (HS 7216/7308), and bulk almonds &amp; dry fruits (HS 080212).
+                    </p>
+                    <ul className="pt-2 space-y-1.5 text-xs text-[#525966]">
+                      <li className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1E6B37] shrink-0" />
+                        <span>Mill Test Certificates &amp; phytosanitary compliance</span>
+                      </li>
+                      <li className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1E6B37] shrink-0" />
+                        <span>EXW, FOB, CIF &amp; DDP freight coordination</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-[#EFE9DF] flex items-center justify-between gap-2">
+                    <a
+                      href="/global-trade-sourcing#verticals"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleViewGlobalTrade('verticals');
+                      }}
+                      className="text-xs font-mono text-[#575D6A] hover:text-[#191C21] inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <FileText className="w-3 h-3 text-[#B84C2A]" />
+                      <span>Inspect Commodity Verticals</span>
+                    </a>
+                    <button
+                      onClick={() => handleDiscuss('Global B2B Trade & Sourcing (Buyer Inquiry)')}
+                      className="text-xs font-mono font-medium text-[#191C21] hover:text-[#B84C2A] inline-flex items-center gap-1 group cursor-pointer"
+                    >
+                      <span>Discuss Sourcing</span>
+                      <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Offering 5.3 */}
+                <div className="p-6 bg-white border border-[#E0D8CB] rounded-lg depth-card flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-mono font-bold text-[#B84C2A]">05.3 / SUPPLIER NETWORK</span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded badge-partner font-medium">Verification &amp; LC</span>
+                    </div>
+                    <p className="font-serif text-lg font-medium text-[#191C21]">
+                      Vetted Supplier Onboarding &amp; Trade Compliance
+                    </p>
+                    <p className="text-xs text-[#6A7180] leading-relaxed">
+                      Business verification, statutory trade licences, product compliance tracking, third-party inspection readiness, and bank LC workflow coordination.
+                    </p>
+                    <ul className="pt-2 space-y-1.5 text-xs text-[#525966]">
+                      <li className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1E6B37] shrink-0" />
+                        <span>Manufacturer capability &amp; document audits</span>
+                      </li>
+                      <li className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1E6B37] shrink-0" />
+                        <span>Export/import statutory &amp; inspection checklists</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-[#EFE9DF] flex items-center justify-between gap-2">
+                    <a
+                      href="/global-trade-sourcing#capabilities"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleViewGlobalTrade('capabilities');
+                      }}
+                      className="text-xs font-mono text-[#575D6A] hover:text-[#191C21] inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <FileText className="w-3 h-3 text-[#B84C2A]" />
+                      <span>Review Trade Capabilities</span>
+                    </a>
+                    <button
+                      onClick={() => handleDiscuss('Global B2B Trade & Sourcing (Supplier Onboarding)')}
+                      className="text-xs font-mono font-medium text-[#191C21] hover:text-[#B84C2A] inline-flex items-center gap-1 group cursor-pointer"
+                    >
+                      <span>Become a Supplier</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                     </button>
                   </div>

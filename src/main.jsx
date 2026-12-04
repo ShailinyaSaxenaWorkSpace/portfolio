@@ -4,8 +4,10 @@ import './index.css'
 import App from './App.jsx'
 
 const container = document.getElementById('root');
+const renderedRoute = document.documentElement.getAttribute('data-route');
+const currentRoute = window.location.pathname.replace(/\/+$/, '') || '/';
 
-if (container.hasChildNodes()) {
+if (container.hasChildNodes() && renderedRoute === currentRoute) {
   hydrateRoot(
     container,
     <StrictMode>
